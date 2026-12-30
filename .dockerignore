@@ -1,0 +1,14 @@
+data/
+.git
+.gitignore
+.env
+.env.*
+*.pem
+*.key
+*.db*
+*.code
+__pycache__/
+.pytest_cache/
+tests/
+docs/
+*.zip

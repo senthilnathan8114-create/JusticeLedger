@@ -1,0 +1,16 @@
+# secrets and runtime state must never be committed
+data/
+*.db
+*.db-wal
+*.db-shm
+*.pem
+*.key
+*.code
+.env
+.env.*
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+*.zip

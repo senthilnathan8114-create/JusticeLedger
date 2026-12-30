@@ -1,0 +1,24 @@
+# Three-validator consortium demo (court / registry / legal-service nodes) + optional IPFS.
+# NOT TESTED in the build sandbox (no Docker there). Bootstrap: start node1, copy its genesis.json into the others'
+# data volumes, then register peers (see README "Multi-node network"). Treat as a starting point.
+services:
+  node1: &node
+    build: .
+    environment: { JL_NODE_NAME: court-node, JL_PORT: "5001", JL_DATA_DIR: /data }
+    ports: ["5001:5001"]
+    volumes: [node1:/data]
+  node2:
+    <<: *node
+    environment: { JL_NODE_NAME: registry-node, JL_PORT: "5002", JL_DATA_DIR: /data }
+    ports: ["5002:5002"]
+    volumes: [node2:/data]
+  node3:
+    <<: *node
+    environment: { JL_NODE_NAME: legal-service-node, JL_PORT: "5003", JL_DATA_DIR: /data }
+    ports: ["5003:5003"]
+    volumes: [node3:/data]
+  ipfs:                      # enable by setting JL_IPFS_API=http://ipfs:5001 on a node
+    image: ipfs/kubo:latest
+    profiles: ["ipfs"]
+    volumes: [ipfs:/data/ipfs]
+volumes: { node1: {}, node2: {}, node3: {}, ipfs: {} }

@@ -1,0 +1,3 @@
+Place the official Tamil Nadu Government logo here as:  tn-logo.png   (square or near-square PNG, transparent or white background, >= 128x128).
+When the file exists it automatically replaces the default icon at the top-left of the sign-in page, admin portal and the sidebar.
+When it is missing the default icon is shown. Use only a copy you are authorised to use (e.g. from the official TN Government website).
